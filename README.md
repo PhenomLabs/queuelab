@@ -1,6 +1,6 @@
 # QueueLab
 
-[Open the interactive simulator](https://sarafaryan.github.io/queuelab/)
+[Open the interactive simulator](https://phenomlabs.github.io/queuelab/)
 
 What happens when a queue receives 30 jobs a second and only 10 workers are available? Try **Traffic spike**, wait 10 simulated seconds, then select **Drain queue**. The 200 waiting jobs should clear in five seconds.
 
