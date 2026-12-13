@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QueueLab · Message queue simulator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4ef;color:#152f32;font:16px system-ui}
+main{width:min(1060px,94%);margin:5vh auto}
+header,nav,.row,label,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{letter-spacing:-2px;margin:0;font-size:36px}
+h1 span{color:#00846c}
+p{color:#506565;line-height:1.6}
+button{font:inherit;color:inherit;border:1px solid #c6d2cc;background:white;padding:10px 16px;border-radius:9px;cursor:pointer}
+button:hover{border-color:#00846c}
+#play{background:#123e39;color:white;min-width:112px}
+section{display:grid;grid-template-columns:280px 1fr;gap:16px;margin:28px 0 18px}
+aside,article{background:white;padding:24px;border-radius:18px;min-width:0}
+article{background:#102f31;color:#f3fffd}
+h2,small,footer,output,time{font:600 13px ui-monospace,monospace}
+h2{margin:0;text-transform:uppercase;letter-spacing:1.4px}
+label{margin-top:28px;font-size:15px}
+output{color:#00735e}
+input{width:100%;accent-color:#00886f;margin:12px 0}
+b{display:block;font:500 clamp(22px,3vw,36px) ui-monospace,monospace;letter-spacing:-1px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:32px 0}
+small,time{color:#b2ccc8}
+#ready{color:#72efc1}
+#dead{color:#ffac84}
+svg{display:block;width:100%;height:190px;margin:12px 0;background:repeating-linear-gradient(#ffffff14 0 1px,transparent 1px 25%)}
+a{color:#00735e}
+footer{margin-top:24px}
+@media(max-width:760px){section{grid-template-columns:1fr}article{grid-row:1}.metrics{grid-template-columns:1fr 1fr}aside,article{padding:18px}svg{height:130px}}
+</style>
+<main>
+<header><h1><span>≋</span> QueueLab</h1><nav><button id="reset">Reset</button><button id="step">+1 sec</button><button id="play">Start</button></nav></header>
+<p>Simulate a message queue. Change the arrival rate, stop the workers, or force jobs to fail.</p>
+<section>
+<aside><h2>Simulation settings</h2>
+<label for="rate">Arrivals <output></output></label><input type="range" id="rate" max="50" value="12">
+<label for="workers">Workers <output></output></label><input type="range" id="workers" max="50" value="8">
+<label for="failure">Failure rate <output></output></label><input type="range" id="failure" max="100" value="10">
+<label for="retryLimit">Retry limit <output></output></label><input type="range" id="retryLimit" max="5" value="3">
+</aside>
+<article>
+<div class="row"><h2>Queue activity</h2><time id="clock"></time></div>
+<div class="metrics">
+<div><small>Ready</small><b id="ready"></b></div>
+<div><small>Retry wait</small><b id="delayed"></b></div>
+<div><small>Completed</small><b id="done"></b></div>
+<div><small>Dead letters</small><b id="dead"></b></div>
+</div>
+<div class="row"><small>Backlog · last 60 seconds</small><small id="peak"></small></div>
+<svg viewBox="0 0 590 190" preserveAspectRatio="none" role="img" aria-label="Ready and delayed jobs over time">
+<path id="area" fill="#72efc125"/><polyline id="line" fill="none" stroke="#72efc1" stroke-width="3" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="row"><small id="sent"></small><small id="retries"></small></div>
+</article>
+</section>
+<nav><strong>Try a scenario</strong><div class="row"><button data-values="30,10,0,3">Traffic spike</button><button data-values="12,0,0,3">Worker outage</button><button data-values="8,20,85,2">Retry storm</button><button data-values="0,40,0,3">Drain queue</button></div></nav>
+<p>Each worker attempts one job per second. Failed jobs wait 1, 2, 4… seconds before retrying. Jobs that exhaust their retries become dead letters. Reset clears the counters and keeps your settings.</p>
+<footer><span id="status"></span><a href="https://github.com/sarafaryan/queuelab">View source ↗</a></footer>
+</main>
+<script type="module" src="app.js"></script>
+</html>
